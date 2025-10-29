@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Cadastro de Produtos</title>
+</h:head>
+<h:body>
+
+<h:form id="formProduto">
+
+    <p:messages id="msgs" showDetail="true" autoUpdate="true" />
+
+    <h3>Cadastro de Produtos</h3>
+
+    <p:panelGrid columns="2" columnClasses="label, value" style="margin-bottom:10px;">
+
+    <h:outputLabel for="nome" value="Nome:" />
+    <p:inputText id="nome" value="#{produtoController.produtoSelecionado.nome}" required="true" />
+    
+
+    <h:outputLabel for="lote" value="Lote:" />
+    <p:inputText id="lote" value="#{produtoController.produtoSelecionado.lote}" required="true" />
+
+    <h:outputLabel for="preco" value="Preco:" />
+    <p:inputText id="preco" value="#{produtoController.produtoSelecionado.preco}" required="true" />
+    
+    <h:outputLabel for="codigo" value="codigo:" />
+    <p:inputText id="codigo" value="#{produtoController.produtoSelecionado.codigo}" required="true" />
+
+</p:panelGrid> <!-- ✅ fechamento correto -->
+
+
+    <p:commandButton value="Salvar" 
+                 action="#{produtoController.salvar}"
+                 update="formProduto:tabelaProduto formProduto"
+                 icon="pi pi-check"
+                 rendered="#{produtoController.produtoSelecionado.id == null}" />
+
+<p:commandButton value="Atualizar" 
+                 action="#{produtoController.editar}"
+                 update="formProduto:tabelaProduto formProduto"
+                 icon="pi pi-refresh"
+                 rendered="#{produtoController.produtoSelecionado.id != null}" />
+                 
+<p:commandButton value="Editar" 
+                 icon="pi pi-pencil"
+                 action="#{produtoController.selecionarProduto(p)}"
+                 update="formProduto"
+                 process="@this" />
+                 
+
+    <p:commandButton value="Limpar" 
+                     action="#{produtoController.limpar}"
+                     update="formProduto" 
+                     icon="pi pi-times" />
+
+    <p:dataTable id="tabelaProduto" 
+             value="#{produtoController.produto}" 
+             var="p"
+             rows="10" paginator="true" style="margin-top:20px;"
+             rowKey="#{p.codigo}">
+
+    <p:column headerText="Código">#{p.codigo}</p:column>
+    <p:column headerText="Nome">#{p.nome}</p:column>
+    <p:column headerText="Lote">#{p.lote}</p:column>
+    <p:column headerText="Preco">#{p.preco}</p:column>
+
+    <!-- 🔹 BOTÕES DE AÇÃO -->
+    <p:column headerText="Ações">
+        <p:commandButton value="Editar" icon="pi pi-pencil"
+                         action="#{produtoController.selecionarProduto(p)}"
+                         update="formProduto"
+                         process="@this" />
+
+        <p:commandButton value="Remover" icon="pi pi-trash"
+                         action="#{produtoController.remover(p)}"
+                         update="formProduto:tabelaProduto formProduto"
+                         process="@this" />
+    </p:column>
+</p:dataTable>
+
+</h:form>
+
+</h:body>
+</html>

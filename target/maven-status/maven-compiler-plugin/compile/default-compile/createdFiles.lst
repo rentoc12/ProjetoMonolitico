@@ -1,0 +1,8 @@
+service\ClienteService.class
+controller\ClienteController.class
+repository\ProdutoRepository.class
+repository\ClienteRepository.class
+service\ProdutoService.class
+controller\ProdutoController.class
+domain\Produto.class
+domain\Cliente.class
