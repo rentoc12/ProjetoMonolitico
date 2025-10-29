@@ -2,11 +2,13 @@ package repository;
 
 import java.util.List;
 
+import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
 import domain.Venda;
 
+@Stateless
 public class VendaRepository {
 
 	@PersistenceContext(unitName = "VendasPU")
